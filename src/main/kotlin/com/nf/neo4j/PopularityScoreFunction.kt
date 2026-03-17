@@ -1,4 +1,4 @@
-package com.example.neo4j
+package com.nf.neo4j
 
 // ── Neo4j API imports ──────────────────────────────────────────────────────
 import org.neo4j.graphdb.GraphDatabaseService   // gives us access to the database
@@ -104,3 +104,4 @@ class PopularityScoreFunction {
         }
     }
 }
+

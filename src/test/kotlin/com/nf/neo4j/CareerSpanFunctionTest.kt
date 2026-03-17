@@ -1,4 +1,4 @@
-package com.example.neo4j
+package com.nf.neo4j
 
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -75,4 +75,5 @@ class CareerSpanFunctionTest {
         assertEquals(0L, span)
     }
 }
+
 

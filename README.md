@@ -36,11 +36,13 @@ brew install neo4j            # community edition
 ├── pom.xml                                        # Maven build config
 ├── README.md
 └── src
-    ├── main/kotlin/com/example/neo4j
+    ├── main/kotlin/com/nf/neo4j
     │   ├── PopularityScoreFunction.kt             # ★ Main function
+    │   ├── CareerSpanFunction.kt                  # Career span helper
     │   └── GreetingFunction.kt                    # Bonus template
-    └── test/kotlin/com/example/neo4j
-        └── PopularityScoreFunctionTest.kt         # Integration tests
+    └── test/kotlin/com/nf/neo4j
+        ├── PopularityScoreFunctionTest.kt         # Integration tests
+        └── CareerSpanFunctionTest.kt              # Function integration tests
 ```
 
 ---
@@ -55,7 +57,7 @@ mvn clean package -DskipTests
 The fat JAR (with Kotlin stdlib bundled) is generated at:
 
 ```
-target/neo4j-movie-functions-1.0.0.jar
+target/nf-neo4j-movie-functions-1.0.0.jar
 ```
 
 ### Run tests (optional – needs ~30 s for embedded Neo4j)
@@ -76,7 +78,7 @@ mvn test
 #   Neo4j Desktop    : check Settings → Open Folder → Plugins
 #   Linux default    : /var/lib/neo4j/plugins/
 
-cp target/neo4j-movie-functions-1.0.0.jar  <NEO4J_PLUGINS_DIR>/
+cp target/nf-neo4j-movie-functions-1.0.0.jar  <NEO4J_PLUGINS_DIR>/
 ```
 
 ### 2. Allow the function (Neo4j 5.x security)
@@ -153,7 +155,7 @@ SHOW FUNCTIONS YIELD name WHERE name STARTS WITH 'movie.'
 
 ## ➕ Adding more functions / procedures
 
-1. Create a new `.kt` file in `src/main/kotlin/com/example/neo4j/`.
+1. Create a new `.kt` file in `src/main/kotlin/com/nf/neo4j/`.
 2. Annotate your method with `@UserFunction("movie.yourName")` or
    `@Procedure("movie.yourProcedure")`.
 3. Rebuild (`mvn clean package -DskipTests`) and redeploy the JAR.

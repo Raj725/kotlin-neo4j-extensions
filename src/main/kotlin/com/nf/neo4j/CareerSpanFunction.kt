@@ -1,4 +1,4 @@
-package com.example.neo4j
+package com.nf.neo4j
 
 import org.neo4j.graphdb.Direction
 import org.neo4j.graphdb.Node
@@ -58,4 +58,5 @@ class CareerSpanFunction {
         return if (year > 0) year else null
     }
 }
+
 

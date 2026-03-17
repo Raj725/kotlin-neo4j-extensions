@@ -8,8 +8,8 @@
     <!-- ================================================================
          Project coordinates – change these if you publish to a registry
          ================================================================ -->
-    <groupId>com.example.neo4j</groupId>
-    <artifactId>neo4j-movie-functions</artifactId>
+    <groupId>com.nf.neo4j</groupId>
+    <artifactId>nf-neo4j-movie-functions</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
@@ -115,6 +115,7 @@
                         <phase>package</phase>
                         <goals><goal>shade</goal></goals>
                         <configuration>
+                            <createDependencyReducedPom>false</createDependencyReducedPom>
                             <!-- Keep only what we need -->
                             <minimizeJar>true</minimizeJar>
                             <filters>

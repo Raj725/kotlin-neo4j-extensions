@@ -1,4 +1,4 @@
-package com.example.neo4j
+package com.nf.neo4j
 
 import org.neo4j.procedure.Description
 import org.neo4j.procedure.Name
@@ -32,4 +32,5 @@ class GreetingFunction {
         return "Hello, $name!"
     }
 }
+
 
