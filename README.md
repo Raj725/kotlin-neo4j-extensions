@@ -57,7 +57,7 @@ mvn clean package -DskipTests
 The fat JAR (with Kotlin stdlib bundled) is generated at:
 
 ```
-target/nf-neo4j-movie-functions-1.0.0.jar
+target/nf-movie-plugin-1.0.0.jar
 ```
 
 ### Run tests (optional – needs ~30 s for embedded Neo4j)
@@ -78,7 +78,7 @@ mvn test
 #   Neo4j Desktop    : check Settings → Open Folder → Plugins
 #   Linux default    : /var/lib/neo4j/plugins/
 
-cp target/nf-neo4j-movie-functions-1.0.0.jar  <NEO4J_PLUGINS_DIR>/
+cp target/nf-movie-plugin-1.0.0.jar  <NEO4J_PLUGINS_DIR>/
 ```
 
 ### 2. Allow the function (Neo4j 5.x security)

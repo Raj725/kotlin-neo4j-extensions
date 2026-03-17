@@ -9,7 +9,7 @@
          Project coordinates – change these if you publish to a registry
          ================================================================ -->
     <groupId>com.nf.neo4j</groupId>
-    <artifactId>nf-neo4j-movie-functions</artifactId>
+    <artifactId>nf-movie-plugin</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
