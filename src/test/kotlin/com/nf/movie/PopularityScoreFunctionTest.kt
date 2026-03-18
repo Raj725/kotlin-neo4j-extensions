@@ -1,4 +1,4 @@
-package com.nf.neo4j
+package com.nf.movie
 
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -22,7 +22,6 @@ class PopularityScoreFunctionTest {
     fun setup() {
         neo4j = Neo4jBuilders.newInProcessBuilder()
             .withFunction(PopularityScoreFunction::class.java)
-            .withFunction(GreetingFunction::class.java)
             .withFixture(
                 """
                 CREATE (tom:Person {name: 'Tom Hanks'})
@@ -74,7 +73,7 @@ class PopularityScoreFunctionTest {
     @Test
     fun `popularity score for Tom Hanks`() {
         val score = (queryScalar(
-            "RETURN movie.popularityScore('Tom Hanks') AS score", "score"
+            "RETURN nf.movie.popularityScore('Tom Hanks') AS score", "score"
         ) as Number).toDouble()
         assertEquals(25.2, score, 0.01, "Tom Hanks popularity score")
     }
@@ -82,7 +81,7 @@ class PopularityScoreFunctionTest {
     @Test
     fun `popularity score for Meg Ryan`() {
         val score = (queryScalar(
-            "RETURN movie.popularityScore('Meg Ryan') AS score", "score"
+            "RETURN nf.movie.popularityScore('Meg Ryan') AS score", "score"
         ) as Number).toDouble()
         assertEquals(6.8, score, 0.01)
     }
@@ -90,17 +89,9 @@ class PopularityScoreFunctionTest {
     @Test
     fun `popularity score for unknown actor returns 0`() {
         val score = (queryScalar(
-            "RETURN movie.popularityScore('Unknown Actor') AS score", "score"
+            "RETURN nf.movie.popularityScore('Unknown Actor') AS score", "score"
         ) as Number).toDouble()
         assertEquals(0.0, score, 0.01)
-    }
-
-    @Test
-    fun `greet function works`() {
-        val greeting = queryScalar(
-            "RETURN movie.greet('World') AS g", "g"
-        )
-        assertEquals("Hello, World!", greeting)
     }
 }
 

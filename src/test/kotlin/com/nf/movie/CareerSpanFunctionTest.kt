@@ -1,4 +1,4 @@
-package com.nf.neo4j
+package com.nf.movie
 
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -57,7 +57,7 @@ class CareerSpanFunctionTest {
     @Test
     fun `career span uses inclusive formula and ignores invalid years`() {
         val span = (queryScalar(
-            "MATCH (p:Person {name: 'Tom Hanks'}) RETURN movie.careerSpan(p) AS span",
+            "MATCH (p:Person {name: 'Tom Hanks'}) RETURN nf.movie.careerSpan(p) AS span",
             "span"
         ) as Number).toLong()
 
@@ -68,7 +68,7 @@ class CareerSpanFunctionTest {
     @Test
     fun `career span returns 0 when no valid years exist`() {
         val span = (queryScalar(
-            "MATCH (p:Person {name: 'No Valid Years'}) RETURN movie.careerSpan(p) AS span",
+            "MATCH (p:Person {name: 'No Valid Years'}) RETURN nf.movie.careerSpan(p) AS span",
             "span"
         ) as Number).toLong()
 

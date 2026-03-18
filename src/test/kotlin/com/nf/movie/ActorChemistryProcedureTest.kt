@@ -1,4 +1,4 @@
-package com.nf.neo4j
+package com.nf.movie
 
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -76,7 +76,7 @@ class ActorChemistryProcedureTest {
     fun `returns ranked actor pairs with deterministic ordering`() {
         val rows = queryRows(
             """
-            CALL movie.actorChemistry(10) YIELD actor1, actor2, count
+            CALL nf.movie.actorChemistry(10) YIELD actor1, actor2, count
             RETURN actor1, actor2, count
             """.trimIndent()
         )
@@ -104,7 +104,7 @@ class ActorChemistryProcedureTest {
     fun `limit returns only top rows`() {
         val rowCount = queryRows(
             """
-            CALL movie.actorChemistry(2) YIELD actor1, actor2, count
+            CALL nf.movie.actorChemistry(2) YIELD actor1, actor2, count
             RETURN count(*) AS rowCount
             """.trimIndent()
         ).first()["rowCount"] as Number
@@ -116,14 +116,14 @@ class ActorChemistryProcedureTest {
     fun `non-positive limit returns empty stream`() {
         val zeroLimitCount = queryRows(
             """
-            CALL movie.actorChemistry(0) YIELD actor1, actor2, count
+            CALL nf.movie.actorChemistry(0) YIELD actor1, actor2, count
             RETURN count(*) AS rowCount
             """.trimIndent()
         ).first()["rowCount"] as Number
 
         val negativeLimitCount = queryRows(
             """
-            CALL movie.actorChemistry(-5) YIELD actor1, actor2, count
+            CALL nf.movie.actorChemistry(-5) YIELD actor1, actor2, count
             RETURN count(*) AS rowCount
             """.trimIndent()
         ).first()["rowCount"] as Number

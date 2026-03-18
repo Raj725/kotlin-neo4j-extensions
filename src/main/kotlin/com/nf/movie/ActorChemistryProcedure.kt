@@ -1,4 +1,4 @@
-package com.nf.neo4j
+package com.nf.movie
 
 import org.neo4j.graphdb.Direction
 import org.neo4j.graphdb.GraphDatabaseService
@@ -38,7 +38,7 @@ class ActorChemistryProcedure {
      */
     private data class ActorPair(val actor1: String, val actor2: String)
 
-    @Procedure(name = "movie.actorChemistry", mode = Mode.READ)
+    @Procedure(name = "nf.movie.actorChemistry", mode = Mode.READ)
     @Description(
         "Ranks actor pairs by number of shared movies. " +
             "Returns actor1, actor2, count sorted by count DESC, actor1 ASC, actor2 ASC."

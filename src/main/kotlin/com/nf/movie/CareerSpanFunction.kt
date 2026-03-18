@@ -1,4 +1,4 @@
-package com.nf.neo4j
+package com.nf.movie
 
 import org.neo4j.graphdb.Direction
 import org.neo4j.graphdb.Node
@@ -13,7 +13,7 @@ import org.neo4j.procedure.UserFunction
  */
 class CareerSpanFunction {
 
-    @UserFunction("movie.careerSpan")
+    @UserFunction("nf.movie.careerSpan")
     @Description(
         "Returns the inclusive career span in years for an actor node, " +
             "based on connected Movie.released values. Invalid years are ignored."

@@ -8,15 +8,15 @@
     <!-- ================================================================
          Project coordinates – change these if you publish to a registry
          ================================================================ -->
-    <groupId>com.nf.neo4j</groupId>
-    <artifactId>nf-movie-plugin</artifactId>
+    <groupId>com.nf</groupId>
+    <artifactId>nf-neo4j-extensions</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
-    <name>Neo4j Movie Graph Functions</name>
+    <name>NF Neo4j Extensions</name>
     <description>
         Reusable Neo4j user-defined functions and procedures written in Kotlin.
-        Start with the Popularity Score function; add more later.
+        Includes movie graph extensions and room for future libraries.
     </description>
 
     <!-- ================================================================

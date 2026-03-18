@@ -1,4 +1,4 @@
-package com.nf.neo4j
+package com.nf.movie
 
 // ── Neo4j API imports ──────────────────────────────────────────────────────
 import org.neo4j.graphdb.GraphDatabaseService   // gives us access to the database
@@ -47,14 +47,14 @@ class PopularityScoreFunction {
      *
      * Usage in Cypher:
      * ```cypher
-     * RETURN movie.popularityScore("Tom Hanks") AS score
+     * RETURN nf.movie.popularityScore("Tom Hanks") AS score
      * ```
      *
      * @param actorName  the `name` property on a `:Person` node
      * @return           popularity score (Double), or 0.0 if the actor is
      *                   not found or has no rated movies
      */
-    @UserFunction("movie.popularityScore")       // ← function name in Cypher
+    @UserFunction("nf.movie.popularityScore")    // ← function name in Cypher
     @Description(
         "Calculates an actor's popularity score: numberOfMovies × averageRating. " +
         "Returns 0.0 when the actor is not found or has no rated movies."
