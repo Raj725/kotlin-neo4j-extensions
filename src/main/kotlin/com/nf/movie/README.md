@@ -46,6 +46,14 @@ MATCH (p:Person {name: "Tom Hanks"})
 RETURN nf.movie.careerSpan(p) AS spanYears
 ```
 
+### Rank actors by Career span
+
+```cypher
+MATCH (p:Person)
+RETURN p.name AS actor, nf.movie.careerSpan(p) AS spanYears
+ORDER BY spanYears DESC
+```
+
 ### Actor pair chemistry
 
 ```cypher

@@ -4,11 +4,7 @@ import org.neo4j.graphdb.Direction
 import org.neo4j.graphdb.GraphDatabaseService
 import org.neo4j.graphdb.Label
 import org.neo4j.graphdb.RelationshipType
-import org.neo4j.procedure.Context
-import org.neo4j.procedure.Description
-import org.neo4j.procedure.Mode
-import org.neo4j.procedure.Name
-import org.neo4j.procedure.Procedure
+import org.neo4j.procedure.*
 import java.util.stream.Stream
 
 /**
@@ -41,7 +37,7 @@ class ActorChemistryProcedure {
     @Procedure(name = "nf.movie.actorChemistry", mode = Mode.READ)
     @Description(
         "Ranks actor pairs by number of shared movies. " +
-            "Returns actor1, actor2, count sorted by count DESC, actor1 ASC, actor2 ASC."
+                "Returns actor1, actor2, count sorted by count DESC, actor1 ASC, actor2 ASC."
     )
     fun actorChemistry(
         @Name("limit") limit: Long
